@@ -25,7 +25,7 @@ Get-Content run.json
 
 The report destination must be a new file. The tool does not overwrite an existing report. Use a new path for every run. Arguments follow the usual Windows C runtime quoting convention; JobLease does not invoke a shell implicitly. Explicit child stdout/stderr capture is intentionally out of scope. Report contents omit argument values, but native error messages, executable paths and PIDs may still be sensitive.
 
-## What it guarantees by design (subject to Windows validation)
+## What it guarantees by design (validated for the documented Windows integration cases)
 
 1. An unnamed, non-inheritable job handle and kill-on-last-close policy, without breakaway flags.
 2. Root process creation suspended, with handle inheritance disabled.

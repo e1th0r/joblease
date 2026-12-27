@@ -18,7 +18,7 @@ The build includes the application and the fixture. Unit checks validate argumen
 
 The CLI help was invoked and returned the usage string. Invocation with `run` on Linux was rejected with exit 125 before attempting any Windows P/Invoke. These tests do not establish native runtime correctness.
 
-## Prepared, not executed
+## Original Windows integration test plan
 
 Run on a Windows machine with .NET 10 SDK and PowerShell 7:
 
@@ -45,3 +45,37 @@ Collect the actual console output and JSON files after running. Do not present t
 - Native resource leak measurements, adversarial workloads and operational review.
 
 No third-party project source was compiled or executed as part of this prototype. The project is a technical demonstration, not proof of prior production use.
+
+## Windows native integration validation
+
+- Date: 2026-12-27
+- Tested release: v0.1.0
+- Tested commit: 706fa0d
+- .NET SDK: 10.0.405
+- PowerShell: 7.7.1
+- Architecture: x64
+- Test operator: Hector Colina
+
+### Build results
+
+- Application: 0 warnings, 0 errors.
+- Test fixture: 0 warnings, 0 errors.
+- Platform-independent checks: 16/16 passed.
+
+### Native integration results
+
+| Test | Result |
+|---|---|
+| Normal completion | PASS |
+| Non-zero exit code | PASS |
+| Timeout termination | PASS |
+| Descendant lifecycle | PASS |
+| Invalid executable | PASS |
+| Existing report protection | PASS |
+
+All six integration cases passed according to the
+recorded test output. JSON evidence was generated
+by the test harness.
+
+The tested scope does not establish complete security
+isolation or production readiness.
